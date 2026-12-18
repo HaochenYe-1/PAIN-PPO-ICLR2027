@@ -1,0 +1,5 @@
+Upstream repository: https://github.com/clinicalml/gumbel-max-scm
+Branch: sim-v2
+Commit: f923f7747ef00103337fa1e88dfad92b98db2993
+License: MIT (see LICENSE in this directory)
+The files under sepsisSimDiabetes/ and cf/ are vendored unchanged.

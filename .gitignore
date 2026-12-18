@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# Upstream Return Capping code, fetched and patched by arenas/guarded_maze/setup_rcap.sh
+arenas/guarded_maze/rcap/
+
+# Sepsis simulator parameters: the upstream zip is tracked, the unpacked pkl is not (see arenas/sepsis_scm/README.md)
+arenas/sepsis_scm/data/*.pkl
+
+# Result files are attached to the GitHub release; only the manifests are tracked (scripts/download_results.py)
+arenas/*/results/*
+!arenas/*/results/MANIFEST.txt
+
+# Run-time outputs
+runs/
+maze_curves.pdf
+**/logs/
+*.log
+nohup.out
+
+# Model checkpoints are not shipped
+*.pt
+
+# Temporary folders of scripts/download_results.py
+arenas/*/.download_*/

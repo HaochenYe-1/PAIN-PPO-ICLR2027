@@ -1,0 +1,17 @@
+# Guarded Maze, Python 3.10. On Linux install the CPU build of torch first:
+#   pip install torch==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu
+# then: pip install -r requirements_maze.txt
+torch==2.5.1
+torchrl==0.6.0
+tensordict==0.6.0
+hydra-core==1.3.7
+hydra-colorlog==1.2.0
+omegaconf==2.3.1
+gymnasium==1.3.0
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+matplotlib==3.10.9
+imageio==2.38.0
+ipython==8.39.0
+wandb==0.31.3

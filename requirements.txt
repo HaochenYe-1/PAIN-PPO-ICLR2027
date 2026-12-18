@@ -1,0 +1,11 @@
+# Python >= 3.9.
+# Covers pain/, tests/, examples/, the Clean Corridor and sepsis code, and every recompute script.
+# The Guarded Maze trains in its own pinned environment: arenas/guarded_maze/requirements_maze.txt.
+# A CPU build of torch is enough.
+# Lower bounds only. The library versions that produced the shipped results are given in
+# arenas/clean_corridor/README.md and arenas/sepsis_scm/README.md; per-seed runs can differ under other versions.
+numpy>=1.24
+scipy>=1.10
+torch>=2.5
+pytest>=7
+matplotlib>=3.7    # only arenas/guarded_maze/recompute/plot_curves.py

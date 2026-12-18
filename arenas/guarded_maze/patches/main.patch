@@ -1,0 +1,43 @@
+--- a/main.py
++++ b/main.py
+@@ -6,6 +6,7 @@
+ 
+ import torch
+ from torch.optim.lr_scheduler import LRScheduler
++import random
+ import numpy as np
+ import gymnasium as gym
+ 
+@@ -27,6 +28,12 @@
+ def main(cfg: DictConfig):
+     logger.info('Initialising Environment')
+ 
++    # Seed numpy and random as well: the upstream code seeds only torch (policies/PPO.py), while the guard
++    # penalty draws from the global numpy generator. Applied to every policy, so runs with the same seed share
++    # the same environment noise stream.
++    np.random.seed(int(cfg.policy.seed))
++    random.seed(int(cfg.policy.seed))
++
+     env : gym.Env = hydra.utils.instantiate(cfg.env)
+ 
+     logger.info('Initialising Policy')
+@@ -156,6 +163,19 @@
+             wandb_log_dict['Policy/Learning Rate'] = scheduler.get_last_lr()[0]
+             scheduler.step()
+ 
++        # Read-only: append this update's CVaR metrics to the CSV named by RC_OUT.
++        import os as _os
++        _f = _os.environ.get('RC_OUT')
++        if _f:
++            _new = not _os.path.exists(_f)
++            with open(_f, 'a') as _fh:
++                if _new: _fh.write('steps,eps,' + ','.join(f'cvar{a}' for a in cfg.cvar_test_values) + ',mean,cap,cf_steps,n_ev,n_auth,n_keys\n')
++                _fh.write(f"{(i_update+1)*cfg.num_steps_per_update},{total_episodes}," +
++                          ','.join(f"{wandb_log_dict[f'CVaR/CVaR: {a}']:.4f}" for a in cfg.cvar_test_values) +
++                          f",{np.mean(last_batch_returns)*cfg.env.reward_normalisation:.4f}," +
++                          f"{(return_cap*cfg.env.reward_normalisation) if cfg.cap_return else 0:.4f}," +
++                          f"{getattr(policy,'cf_steps',0)},{getattr(policy,'n_ev',0)},"
++                          f"{getattr(policy,'n_auth',0)},{getattr(policy,'n_keys',0)}\n")
+         logger.debug(wandb_log_dict)
+         if cfg.wandb.log:
+             wandb.log(data=wandb_log_dict)

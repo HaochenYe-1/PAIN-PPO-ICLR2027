@@ -1,0 +1,28 @@
+# Every run behind the published results: ARM  SEEDS  ->  published file(s)
+# Run each with: launch/train.sh ARM SEED      (see run_all.sh)
+painppo      100-139,220-299  results/main/painppo_s*.csv, results/telemetry/painppo_s*.jsonl (= snap_*/hooks.jsonl)
+rc           100-139,220-299  results/main/rc_s*.csv
+fork_off     100-139,260-299  results/fork/painoff_s*.csv, results/fork/pstar/painoff_s*.json
+fork_kept    100-139,260-299  results/fork/painkept_s*.csv, results/fork/pstar/painkept_s*.json, results/fork/hooks/painkept_s*.jsonl
+fork_frozen  100-139,260-299  results/fork/frozen_s*.csv, results/fork/pstar/frozen_s*.json
+rc_fork      100-139,260-299  results/fork/rc_fork_s*.csv
+fork_off     220-259          results/fork_confirm/painoff_s*.csv
+fork_kept    220-259          results/fork_confirm/painkept_s*.csv
+nmin1        0-19             results/components/nmin1_s*.csv
+painppo      0-19             results/components/default_s*.csv
+nmin3        0-19             results/components/nmin3_s*.csv
+nmin4        0-19             results/components/nmin4_s*.csv
+no_tail      0-19             results/components/no_tail_s*.csv
+eps1.5       0-19             results/components/eps1.5_s*.csv
+eps3.0       0-19             results/components/eps3_s*.csv
+rc           0-19             results/components/rc_s*.csv
+purity0.5    100-139,220-299  results/purity/purity0.5_s*.csv
+purity0.7    100-139,220-299  results/purity/purity0.7_s*.csv
+purity0.4    100-139,220-299  results/purity/purity0.4_s*.csv
+rho0.05      320-339          results/rho_calibration/rho0.05_s*.csv
+rho0.1       320-339          results/rho_calibration/rho0.1_s*.csv
+rho0.25      320-339          results/rho_calibration/rho0.25_s*.csv
+rho0.5       320-339          results/rho_calibration/rho0.5_s*.csv
+rho1.0       320-339          results/rho_calibration/rho1_s*.csv
+painppo      340-359          results/rho_calibration/confirm_rho1_s*.csv
+rc           340-359          results/rho_calibration/confirm_rc_s*.csv

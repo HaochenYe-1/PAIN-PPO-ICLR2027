@@ -1,0 +1,26 @@
+--- a/policies/PPO.py
++++ b/policies/PPO.py
+@@ -13,6 +13,8 @@
+ from torchrl.objectives import ClipPPOLoss
+ 
+ from policies.base_policy import BasePolicy
++import os as _os
++_FAST_ACT = _os.environ.get('FAST_ACT','0') == '1'
+ 
+ 
+ class PolicyNet(nn.Module):
+@@ -111,6 +113,14 @@
+     def select_action(self, state : torch.Tensor, mask : torch.Tensor, deterministic=False):
+         if not deterministic:
+             with torch.no_grad():
++                # FAST_ACT=1: skip the per-step TensorDict / ProbabilisticActor wrapper and sample directly from
++                # the same policy_net and MaskedCategorical, consuming the global generator in the same order.
++                # Outputs are bit-identical to the wrapper path; off by default.
++                if _FAST_ACT:
++                    logits = self.policy_net(state)
++                    d = MaskedCategorical(logits=logits, mask=mask)
++                    a = d.sample()
++                    return a, d.log_prob(a)
+                 td_data = TensorDict({'observation': state, 'mask': mask}, [1,])
+                 self.policy_module(td_data)
+                 return td_data['action'], td_data['sample_log_prob']

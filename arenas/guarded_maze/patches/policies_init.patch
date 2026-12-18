@@ -1,0 +1,10 @@
+--- a/policies/__init__.py
++++ b/policies/__init__.py
+@@ -4,4 +4,5 @@
+ from .PPO import PPO
+ from .REINFORCE import REINFORCE
+ from .CVaR_Value import CVaR_Value
+-from .MIX import MIX
+\ No newline at end of file
++from .MIX import MIX
++from .PainPPO import PainPPO

@@ -1,0 +1,23 @@
+defaults:
+  - common
+
+_target_: policies.PainPPO
+
+clip_eps: 0.2
+lmbda: 0.95
+entropy_eps: 1e-5
+max_grad_norm: 1.0
+hidden_size: 256
+
+# Pain channel (final configuration)
+q_tail: 0.05        # Gate 1: share of the batch's episodes screened as the tail
+n_probe: 4          # Gate 2: probed decisions per tail episode
+k_min: 2            # Gate 3: distinct supporting episodes an entry needs (n_min)
+purity: 0.6         # Gate 3: minimum gain-weighted share of the leading action
+gain_eps: 0.0       # Gate 2: a correction enters the ledger only if its paired gain exceeds this
+eta: 0.5            # one-sided teaching target for pi(a* | s)
+rho_P: 1.0          # cap of the correction relative to ||g_A||
+alpha_teach: 1000.0 # scale of g_P before the cap
+replay_crn: true    # common random numbers for the replay's action sampling
+
+device: ???
